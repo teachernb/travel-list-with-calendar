@@ -1,7 +1,10 @@
 import { useState } from 'react'
+import { Routes, Route } from 'react-router-dom';
 import './App.css'
 import TravelList from './components/TravelList';
 import TravelForm from './components/TravelForm';
+import NavBar  from './components/NavBar';
+import Calendar from './components/Calendar';
 
 function App() {
   const [travelData, setTravelData] = useState([]);
@@ -12,8 +15,17 @@ function App() {
 
   return (
     <>
-      <TravelForm sendDataToApp={handleTravelData} />
-      <TravelList travels={travelData} />
+      <NavBar />
+
+      <Routes>
+
+        <Route path="/" element={<TravelList travels={travelData} />} />
+
+        <Route path="/form" element={<TravelForm sendDataToApp={handleTravelData} />} />
+
+        <Route path="/calendar" element={<Calendar travels={travelData} />} />
+
+      </Routes>
     </>
   )
 }
